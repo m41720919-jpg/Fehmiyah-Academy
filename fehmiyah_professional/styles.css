@@ -169,3 +169,15 @@ main{padding:0 13px;margin:16px auto}
 .gentle-note{background:#f6eee2;padding:12px;border-radius:12px;text-align:center}
 @media(max-width:850px){.special-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.library-tools-grid,.favourites-columns,.special-grid{grid-template-columns:1fr}}
+
+
+/* Clearer academy branding and warm encouragement */
+.brand img{width:132px;height:132px;object-fit:contain;border-radius:50%;padding:3px;background:#fffdf9}
+.hero-seal{width:250px;min-width:220px}
+.hero-seal img{width:220px;height:220px;object-fit:contain}
+.academy-slogan{font:600 17px/2 "Noto Nastaliq Urdu",serif;color:var(--wine);margin:8px 0 0}
+.celebration-toast{position:fixed;z-index:1000;left:50%;bottom:24px;transform:translate(-50%,24px);width:min(92vw,520px);padding:18px 22px;border-radius:18px;text-align:center;background:linear-gradient(135deg,#64243a,#87465d);color:#fff8ec;border:2px solid #d9bd8d;box-shadow:0 14px 40px #32101f55;font:600 17px/2 "Noto Nastaliq Urdu",serif;opacity:0;pointer-events:none}
+.celebration-toast.show{animation:fa-toast-in .35s ease forwards}
+.celebration-toast.party{background:linear-gradient(135deg,#64243a,#9a6b42)}
+@keyframes fa-toast-in{to{opacity:1;transform:translate(-50%,0)}}
+@media(max-width:620px){.brand img{width:88px;height:88px}.hero-seal{width:145px;min-width:135px}.hero-seal img{width:135px;height:135px}.academy-slogan{font-size:15px}}
