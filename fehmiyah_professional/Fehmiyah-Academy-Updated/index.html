@@ -1,0 +1,255 @@
+
+<!doctype html>
+<html lang="ur">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#64243a">
+<meta name="description" content="Fehmiyah Academy — رب سے جڑنے کا سفر">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+<title>فہمیہ اکیڈمی | رب سے جڑنے کا سفر</title>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#home">
+    <img class="brand-logo" src="assets/logo.png" alt="Fehmiyah Academy logo">
+    <span><b>فہمیہ اکیڈمی</b><small>FEHMIYAH ACADEMY</small></span>
+  </a>
+  <nav>
+    <a href="#daily">روزانہ معمول</a>
+    <a href="#muhasaba">رات کا محاسبہ</a>
+    <a href="#library">اذکار و دعائیں</a>
+    <a href="#special-days">خاص دن</a>
+    <a href="#journey">ہماری ٹیم</a>
+  </nav>
+  <button class="install" id="installBtn" hidden>Install App</button>
+</header>
+
+<main id="home">
+
+<section class="hero">
+ <div class="hero-copy">
+  <span class="eyebrow">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</span>
+  <h1>رب سے جڑنے کا سفر</h1>
+  <p>ایک خوبصورت سفر — علم، عمل، اخلاق اور اللہ تعالیٰ سے مضبوط تعلق کی طرف۔</p>
+  <div class="hero-actions">
+   <a class="btn gold" href="#daily">آج کا معمول دیکھیں</a>
+   <a class="btn light" href="#muhasaba">رات کا محاسبہ</a>
+  </div>
+ </div>
+ <div class="hero-seal">
+  <img src="assets/logo.png" alt="فہمیہ اکیڈمی">
+  <span>علم • عمل • اخلاق</span>
+ </div>
+ <div class="ornament">✦　❁　✦</div>
+</section>
+
+<section class="welcome-row">
+ <div>
+  <span class="eyebrow">ASSALAMU ALAIKUM</span>
+  <h2>خوش آمدید، عزیز طالبہ!</h2>
+  <p>آج کا دن نیکی، شکرگزاری اور خود کو بہتر بنانے کا ایک نیا موقع ہے۔</p>
+ </div>
+ <div class="date-card"><span>آج کی تاریخ</span><b id="today"></b></div>
+</section>
+
+<section class="stats" id="daily">
+ <article><span class="stat-icon">☾</span><small>آج کی نمازیں</small><b id="prayerStat">0 / 5</b><em>اپنی نمازوں کا ریکارڈ رکھیں</em></article>
+ <article><span class="stat-icon">♡</span><small>درودِ پاک</small><b id="daroodStat">0</b><em>آج کی ذاتی تعداد</em></article>
+ <article><span class="stat-icon">✧</span><small>آج کے ٹاسکس</small><b id="taskStat">0 / 3</b><em>چھوٹے اعمال، بڑی تبدیلی</em></article>
+ <article><span class="stat-icon">☼</span><small>مسلسل بہتری</small><b id="streakStat">آغاز کریں</b><em>روزانہ عمل جاری رکھیں</em></article>
+</section>
+
+<section class="two-col">
+ <article class="card">
+  <div class="section-title">
+   <div><span class="eyebrow">DAILY IBADAT</span><h2>نماز کا روزانہ ٹریکر</h2></div>
+   <span class="tag">میرا معمول</span>
+  </div>
+  <p class="sub">اپنی ادا کی ہوئی نمازوں کو نشان زد کریں۔</p>
+  <div class="prayer-list" id="prayers"></div>
+ </article>
+
+ <article class="card">
+  <div class="section-title">
+   <div><span class="eyebrow">DAROOD COUNTER</span><h2>درودِ پاک</h2></div>
+   <span class="tag">ذکرِ الٰہی</span>
+  </div>
+  <p class="arabic">اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ</p>
+  <div class="counter" id="counter">0</div>
+  <button class="btn primary full" id="countBtn">+ ایک درود شامل کریں</button>
+  <div class="manual">
+   <input id="manualCount" type="number" min="1" placeholder="تعداد درج کریں">
+   <button class="btn soft" id="addManual">شامل کریں</button>
+  </div>
+ </article>
+</section>
+
+<section class="card task-card">
+ <div class="section-title">
+  <div><span class="eyebrow">TODAY'S HEART WORK</span><h2>آج کے نیکی اور اخلاق کے ٹاسکس</h2></div>
+  <span class="tag">روزانہ نئے</span>
+ </div>
+ <p class="sub">ہر دن نئے چھوٹے اعمال — شکرگزاری، حسنِ اخلاق اور خدمتِ خلق۔</p>
+ <div class="task-list" id="tasks"></div>
+ <div class="task-foot">
+  <span id="taskMessage">آج کا ایک اچھا عمل بھی قیمتی ہے۔</span>
+  <button class="btn soft" id="newTasks">آج کے ٹاسکس تازہ کریں</button>
+ </div>
+</section>
+
+<section class="two-col">
+ <article class="card" id="muhasaba">
+  <div class="section-title">
+   <div><span class="eyebrow">END YOUR DAY WITH PURPOSE</span><h2>رات کا محاسبہ</h2></div>
+   <span class="tag">خود احتسابی</span>
+  </div>
+  <p class="sub">سونے سے پہلے چند لمحے اپنے دن پر غور کریں۔</p>
+
+  <label class="question">آج میں نے کون سی نعمتوں پر شکر ادا کیا؟
+   <textarea id="gratitude" placeholder="آج کی تین نعمتیں یا خوشیاں لکھیں..."></textarea>
+  </label>
+  <label class="question">آج میرے اخلاق اور رویّے کیسے رہے؟
+   <textarea id="akhlaq" placeholder="کیا میں نے نرمی، سچائی اور احترام کا خیال رکھا؟"></textarea>
+  </label>
+  <label class="question">آج کس بات پر استغفار یا معافی مانگنی ہے؟
+   <textarea id="istighfar" placeholder="اپنے دل کی بات لکھیں..."></textarea>
+  </label>
+  <label class="question">کل کے لیے میرا ایک بہتر ارادہ</label>
+  <textarea id="intention" placeholder="کل میں ان شاء اللہ..."></textarea>
+  <button class="btn primary full" id="saveMuhasaba">آج کا محاسبہ محفوظ کریں</button>
+  <p class="save-status" id="saveStatus">آپ کی تحریر اسی براؤزر میں محفوظ ہوگی۔</p>
+ </article>
+
+ <article class="card">
+  <div class="section-title">
+   <div><span class="eyebrow">GRATITUDE PRACTICE</span><h2>شکرگزاری کا لمحہ</h2></div>
+   <span class="tag">الحمدللہ</span>
+  </div>
+  <div class="gratitude-box">
+   <div class="gratitude-mark">الحمدللہ</div>
+   <h3 id="gratitudePrompt">آج کسی ایک شخص کا شکریہ ادا کریں جس نے آپ کے لیے آسانی پیدا کی۔</h3>
+   <p>نعمتوں کو پہچاننا دل میں سکون اور شکر پیدا کرتا ہے۔</p>
+   <button class="btn gold full" id="anotherPrompt">ایک اور شکرگزاری ٹاسک</button>
+  </div>
+ </article>
+</section>
+
+<section class="card" id="library">
+ <div class="section-title">
+  <div><span class="eyebrow">DAILY REMEMBRANCE</span><h2>اذکار و مسنون دعائیں</h2></div>
+  <span class="tag">دل کا سکون</span>
+ </div>
+
+ <h3>منتخب اذکار</h3>
+ <div class="library-grid">
+  <div class="library-item"><h3>استغفار</h3><p class="arabic">أَسْتَغْفِرُ اللهَ رَبِّيْ مِنْ كُلِّ ذَنْبٍ وَأَتُوْبُ إِلَيْهِ</p></div>
+  <div class="library-item"><h3>تسبیح و تحمید</h3><p class="arabic">سُبْحَانَ اللهِ وَبِحَمْدِهِ، سُبْحَانَ اللهِ الْعَظِيمِ</p></div>
+  <div class="library-item"><h3>جنت کا خزانہ</h3><p class="arabic">لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ</p></div>
+  <div class="library-item"><h3>کلمۂ توحید</h3><p class="arabic">لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ</p></div>
+  <div class="library-item"><h3>تسبیحاتِ فاطمہؓ</h3><p class="arabic">سُبْحَانَ اللهِ (33) • الْحَمْدُ لِلَّهِ (33) • اللهُ أَكْبَرُ (34)</p></div>
+  <div class="library-item"><h3>دعائے یونسؑ</h3><p class="arabic">لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ</p></div>
+  <div class="library-item"><h3>درودِ پاک</h3><p class="arabic">اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ</p></div>
+ </div>
+
+ <h3>مسنون دعائیں</h3>
+ <div class="library-grid">
+  <div class="library-item"><h3>دنیا و آخرت کی بھلائی</h3><p class="arabic">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</p></div>
+  <div class="library-item"><h3>علم میں اضافہ</h3><p class="arabic">رَبِّ زِدْنِي عِلْمًا</p></div>
+  <div class="library-item"><h3>دل کی ثابت قدمی</h3><p class="arabic">يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ</p></div>
+  <div class="library-item"><h3>آسانی کی دعا</h3><p class="arabic">اللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا، وَأَنْتَ تَجْعَلُ الْحَزْنَ إِذَا شِئْتَ سَهْلًا</p></div>
+  <div class="library-item"><h3>والدین کے لیے دعا</h3><p class="arabic">رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا</p></div>
+  <div class="library-item"><h3>نفع بخش علم اور پاکیزہ رزق</h3><p class="arabic">اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا</p></div>
+  <div class="library-item"><h3>عافیت کی دعا</h3><p class="arabic">اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ</p></div>
+ </div>
+</section>
+
+
+<section class="card" id="daily-library-tools">
+ <div class="section-title">
+  <div><span class="eyebrow">MY DAILY DHIKR</span><h2>میرا ذکر کاؤنٹر</h2></div>
+  <span class="tag">ذاتی معمول</span>
+ </div>
+ <p class="sub">ذکر یا دعا منتخب کریں، تعداد بڑھائیں اور اپنی پسندیدہ فہرست بنائیں۔</p>
+ <div class="library-tools-grid">
+  <article class="library-tool">
+   <h3>اذکار کاؤنٹر</h3>
+   <label class="question" for="azkarSelect">ذکر منتخب کریں</label>
+   <select id="azkarSelect" class="tool-select"></select>
+   <p class="arabic" id="azkarText"></p>
+   <div class="counter" id="azkarCount">0</div>
+   <div class="tool-actions">
+    <button class="btn primary" id="azkarPlus">+ ایک ذکر</button>
+    <button class="btn soft" id="azkarReset">آج صفر کریں</button>
+    <button class="btn soft" id="azkarFav">♡ پسندیدہ</button>
+   </div>
+   <p class="save-status" id="azkarMessage" aria-live="polite"></p>
+  </article>
+  <article class="library-tool">
+   <h3>دعاؤں کا کاؤنٹر</h3>
+   <label class="question" for="duaSelect">دعا منتخب کریں</label>
+   <select id="duaSelect" class="tool-select"></select>
+   <p class="arabic" id="duaText"></p>
+   <div class="counter" id="duaCount">0</div>
+   <div class="tool-actions">
+    <button class="btn primary" id="duaPlus">+ ایک دعا</button>
+    <button class="btn soft" id="duaReset">آج صفر کریں</button>
+    <button class="btn soft" id="duaFav">♡ پسندیدہ</button>
+   </div>
+   <p class="save-status" id="duaMessage" aria-live="polite"></p>
+  </article>
+ </div>
+ <div class="favourites-panel">
+  <h3>♡ میری پسندیدہ اذکار و دعائیں</h3>
+  <div class="favourites-columns">
+   <div><b>پسندیدہ اذکار</b><ul id="favAzkarList"><li>ابھی کوئی ذکر شامل نہیں۔</li></ul></div>
+   <div><b>پسندیدہ دعائیں</b><ul id="favDuaList"><li>ابھی کوئی دعا شامل نہیں۔</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="card special-days" id="special-days">
+ <span class="eyebrow">SPECIAL ISLAMIC DAYS</span>
+ <h2>خاص دنوں میں اللہ سے تعلق</h2>
+ <p class="sub">رمضان، جمعہ اور دیگر بابرکت مواقع پر نیکی اور دعا کی یاد دہانی۔</p>
+ <div class="special-grid">
+  <article><h3>جمعہ مبارک</h3><p>درودِ پاک کی کثرت کریں، دعا کریں اور سورۃ الکہف کی تلاوت کا اہتمام کریں۔</p></article>
+  <article><h3>رمضان المبارک</h3><p>قرآنِ کریم، دعا، صدقہ اور روزانہ کے چھوٹے نیک اعمال کے لیے وقت نکالیں۔</p></article>
+  <article><h3>ذوالحجہ کے پہلے دس دن</h3><p>تکبیر، ذکر، دعا اور نیک اعمال کی کوشش کریں۔</p></article>
+  <article><h3>محرم و عاشوراء</h3><p>اس مہینے کی حرمت کا خیال رکھیں، عبادت اور دعا کا اہتمام کریں۔</p></article>
+  <article><h3>لیلۃ القدر کی تلاش</h3><p>آخری عشرے میں عبادت، تلاوت، دعا اور استغفار کی کوشش کریں۔</p></article>
+ </div>
+ <p class="gentle-note">اگر آج کا کوئی معمول رہ جائے تو مایوس نہ ہوں؛ نرمی سے دوبارہ آغاز کریں۔</p>
+</section>
+
+<section class="card" id="journey">
+ <span class="eyebrow">OUR ACADEMY</span>
+ <h2>فہمیہ اکیڈمی ٹیم</h2>
+ <div class="people">
+  <p><b>مہوش مصطفیٰ</b><span>منتظم و بانی</span></p>
+  <p><b>علیشہ لطیف</b><span>معلمہ</span></p>
+<p><b>نرگس عطاریہ</b><span>ٹیم ممبر</span></p>
+ <p class="sub">فہمیہ اکیڈمی ٹیم کی جانب سے طالبات کے لیے علم، عمل اور اخلاق کا خوبصورت سفر۔</p>
+ </div>
+</section>
+
+<section class="closing">
+ <p class="arabic">رَبِّ زِدْنِي عِلْمًا</p>
+ <h2>اللہ تعالیٰ ہمارے علم، عمل اور اخلاص میں برکت عطا فرمائے۔</h2>
+ <span>فہمیہ اکیڈمی ٹیم</span>
+</section>
+
+<div class="prototype-note">
+ <b>اہم:</b> یہ front-end prototype ہے۔ ذاتی محاسبہ اور ڈیمو کاؤنٹر اس براؤزر میں محفوظ ہوتے ہیں۔ حقیقی student accounts، admin approval/suspension، shared community totals، reports اور مرکزی task scheduling کے لیے محفوظ backend/database درکار ہوگا۔
+</div>
+
+</main>
+
+<footer>فہمیہ اکیڈمی　•　رب سے جڑنے کا سفر</footer>
+<script src="app.js"></script>
+</body>
+</html>
