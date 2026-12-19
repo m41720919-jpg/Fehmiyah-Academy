@@ -23,6 +23,7 @@
     <a href="#daily">روزانہ معمول</a>
     <a href="#muhasaba">رات کا محاسبہ</a>
     <a href="#library">اذکار و دعائیں</a>
+    <a href="#special-days">خاص دن</a>
     <a href="#journey">ہماری ٹیم</a>
   </nav>
   <button class="install" id="installBtn" hidden>Install App</button>
@@ -167,6 +168,64 @@
  </div>
 </section>
 
+
+<section class="card" id="daily-library-tools">
+ <div class="section-title">
+  <div><span class="eyebrow">MY DAILY DHIKR</span><h2>میرا ذکر کاؤنٹر</h2></div>
+  <span class="tag">ذاتی معمول</span>
+ </div>
+ <p class="sub">ذکر یا دعا منتخب کریں، تعداد بڑھائیں اور اپنی پسندیدہ فہرست بنائیں۔</p>
+ <div class="library-tools-grid">
+  <article class="library-tool">
+   <h3>اذکار کاؤنٹر</h3>
+   <label class="question" for="azkarSelect">ذکر منتخب کریں</label>
+   <select id="azkarSelect" class="tool-select"></select>
+   <p class="arabic" id="azkarText"></p>
+   <div class="counter" id="azkarCount">0</div>
+   <div class="tool-actions">
+    <button class="btn primary" id="azkarPlus">+ ایک ذکر</button>
+    <button class="btn soft" id="azkarReset">آج صفر کریں</button>
+    <button class="btn soft" id="azkarFav">♡ پسندیدہ</button>
+   </div>
+   <p class="save-status" id="azkarMessage" aria-live="polite"></p>
+  </article>
+  <article class="library-tool">
+   <h3>دعاؤں کا کاؤنٹر</h3>
+   <label class="question" for="duaSelect">دعا منتخب کریں</label>
+   <select id="duaSelect" class="tool-select"></select>
+   <p class="arabic" id="duaText"></p>
+   <div class="counter" id="duaCount">0</div>
+   <div class="tool-actions">
+    <button class="btn primary" id="duaPlus">+ ایک دعا</button>
+    <button class="btn soft" id="duaReset">آج صفر کریں</button>
+    <button class="btn soft" id="duaFav">♡ پسندیدہ</button>
+   </div>
+   <p class="save-status" id="duaMessage" aria-live="polite"></p>
+  </article>
+ </div>
+ <div class="favourites-panel">
+  <h3>♡ میری پسندیدہ اذکار و دعائیں</h3>
+  <div class="favourites-columns">
+   <div><b>پسندیدہ اذکار</b><ul id="favAzkarList"><li>ابھی کوئی ذکر شامل نہیں۔</li></ul></div>
+   <div><b>پسندیدہ دعائیں</b><ul id="favDuaList"><li>ابھی کوئی دعا شامل نہیں۔</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="card special-days" id="special-days">
+ <span class="eyebrow">SPECIAL ISLAMIC DAYS</span>
+ <h2>خاص دنوں میں اللہ سے تعلق</h2>
+ <p class="sub">رمضان، جمعہ اور دیگر بابرکت مواقع پر نیکی اور دعا کی یاد دہانی۔</p>
+ <div class="special-grid">
+  <article><h3>جمعہ مبارک</h3><p>درودِ پاک کی کثرت کریں، دعا کریں اور سورۃ الکہف کی تلاوت کا اہتمام کریں۔</p></article>
+  <article><h3>رمضان المبارک</h3><p>قرآنِ کریم، دعا، صدقہ اور روزانہ کے چھوٹے نیک اعمال کے لیے وقت نکالیں۔</p></article>
+  <article><h3>ذوالحجہ کے پہلے دس دن</h3><p>تکبیر، ذکر، دعا اور نیک اعمال کی کوشش کریں۔</p></article>
+  <article><h3>محرم و عاشوراء</h3><p>اس مہینے کی حرمت کا خیال رکھیں، عبادت اور دعا کا اہتمام کریں۔</p></article>
+  <article><h3>لیلۃ القدر کی تلاش</h3><p>آخری عشرے میں عبادت، تلاوت، دعا اور استغفار کی کوشش کریں۔</p></article>
+ </div>
+ <p class="gentle-note">اگر آج کا کوئی معمول رہ جائے تو مایوس نہ ہوں؛ نرمی سے دوبارہ آغاز کریں۔</p>
+</section>
+
 <section class="card" id="journey">
  <span class="eyebrow">OUR ACADEMY</span>
  <h2>فہمیہ اکیڈمی ٹیم</h2>
@@ -175,6 +234,7 @@
   <p><b>علیشہ لطیف</b><span>معلمہ</span></p>
 <p><b>نرگس عطاریہ</b><span>ٹیم ممبر</span></p>
  <p class="sub">فہمیہ اکیڈمی ٹیم کی جانب سے طالبات کے لیے علم، عمل اور اخلاق کا خوبصورت سفر۔</p>
+ </div>
 </section>
 
 <section class="closing">
