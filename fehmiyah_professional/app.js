@@ -23,3 +23,51 @@ const fields=["gratitude","akhlaq","istighfar","intention"];const saved=JSON.par
 $("saveMuhasaba").onclick=()=>{const obj={};fields.forEach(k=>obj[k]=$(k).value);localStorage.setItem("fa-muhasaba-"+todayKey,JSON.stringify(obj));$("saveStatus").textContent="الحمدللہ! آج کا محاسبہ اسی ڈیوائس پر محفوظ ہوگیا۔"};
 let installEvent;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvent=e;$("installBtn").hidden=false});$("installBtn").onclick=async()=>{if(installEvent){installEvent.prompt();await installEvent.userChoice;installEvent=null;$("installBtn").hidden=true}};
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+
+
+// Separate daily counters and favourites for the academy's adhkar and duas.
+const azkarData=[
+["استغفار","أَسْتَغْفِرُ اللهَ رَبِّيْ مِنْ كُلِّ ذَنْبٍ وَأَتُوْبُ إِلَيْهِ"],
+["تسبیح و تحمید","سُبْحَانَ اللهِ وَبِحَمْدِهِ، سُبْحَانَ اللهِ الْعَظِيمِ"],
+["جنت کا خزانہ","لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ"],
+["کلمۂ توحید","لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ"],
+["تسبیحاتِ فاطمہؓ","سُبْحَانَ اللهِ (33) • الْحَمْدُ لِلَّهِ (33) • اللهُ أَكْبَرُ (34)"],
+["دعائے یونسؑ","لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ"],
+["درودِ پاک","اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ"]
+];
+const duasData=[
+["دنیا و آخرت کی بھلائی","رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ"],
+["علم میں اضافہ","رَبِّ زِدْنِي عِلْمًا"],
+["دل کی ثابت قدمی","يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ"],
+["آسانی کی دعا","اللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا، وَأَنْتَ تَجْعَلُ الْحَزْنَ إِذَا شِئْتَ سَهْلًا"],
+["والدین کے لیے دعا","رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا"],
+["نفع بخش علم اور پاکیزہ رزق","اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا"],
+["عافیت کی دعا","اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ"]
+];
+const safeRead=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
+const safeWrite=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
+let azkarCounts=safeRead("fa-azkar-counts-"+todayKey,{});
+let duaCounts=safeRead("fa-dua-counts-"+todayKey,{});
+let favAzkar=safeRead("fa-fav-azkar",[]);
+let favDuas=safeRead("fa-fav-duas",[]);
+let azkarIndex=0,duaIndex=0;
+function fillChoices(id,data){const select=$(id);data.forEach(([name],i)=>{const option=document.createElement("option");option.value=i;option.textContent=name;select.append(option)})}
+fillChoices("azkarSelect",azkarData);fillChoices("duaSelect",duasData);
+function updateAzkar(){ $("azkarText").textContent=azkarData[azkarIndex][1];$("azkarCount").textContent=azkarCounts[azkarIndex]||0;$("azkarFav").textContent=favAzkar.includes(azkarIndex)?"♥ پسندیدہ میں شامل":"♡ پسندیدہ بنائیں"; }
+function updateDua(){ $("duaText").textContent=duasData[duaIndex][1];$("duaCount").textContent=duaCounts[duaIndex]||0;$("duaFav").textContent=favDuas.includes(duaIndex)?"♥ پسندیدہ میں شامل":"♡ پسندیدہ بنائیں"; }
+function renderFavourites(){
+ const a=$("favAzkarList"),d=$("favDuaList");a.replaceChildren();d.replaceChildren();
+ favAzkar.forEach(i=>{const li=document.createElement("li");li.textContent=azkarData[i]?.[0]||"";a.append(li)});
+ favDuas.forEach(i=>{const li=document.createElement("li");li.textContent=duasData[i]?.[0]||"";d.append(li)});
+ if(!favAzkar.length)a.textContent="ابھی کوئی ذکر شامل نہیں۔";
+ if(!favDuas.length)d.textContent="ابھی کوئی دعا شامل نہیں۔";
+}
+$("azkarSelect").onchange=()=>{azkarIndex=Number($("azkarSelect").value);updateAzkar()};
+$("duaSelect").onchange=()=>{duaIndex=Number($("duaSelect").value);updateDua()};
+$("azkarPlus").onclick=()=>{azkarCounts[azkarIndex]=(azkarCounts[azkarIndex]||0)+1;safeWrite("fa-azkar-counts-"+todayKey,azkarCounts);updateAzkar();$("azkarMessage").textContent="ماشاءاللہ! اللہ تعالیٰ آپ کا ذکر قبول فرمائے۔"};
+$("duaPlus").onclick=()=>{duaCounts[duaIndex]=(duaCounts[duaIndex]||0)+1;safeWrite("fa-dua-counts-"+todayKey,duaCounts);updateDua();$("duaMessage").textContent="اللہ تعالیٰ آپ کی دعاؤں کو قبول فرمائے۔"};
+$("azkarReset").onclick=()=>{azkarCounts[azkarIndex]=0;safeWrite("fa-azkar-counts-"+todayKey,azkarCounts);updateAzkar();};
+$("duaReset").onclick=()=>{duaCounts[duaIndex]=0;safeWrite("fa-dua-counts-"+todayKey,duaCounts);updateDua();};
+$("azkarFav").onclick=()=>{favAzkar=favAzkar.includes(azkarIndex)?favAzkar.filter(i=>i!==azkarIndex):[...favAzkar,azkarIndex];safeWrite("fa-fav-azkar",favAzkar);updateAzkar();renderFavourites()};
+$("duaFav").onclick=()=>{favDuas=favDuas.includes(duaIndex)?favDuas.filter(i=>i!==duaIndex):[...favDuas,duaIndex];safeWrite("fa-fav-duas",favDuas);updateDua();renderFavourites()};
+updateAzkar();updateDua();renderFavourites();
