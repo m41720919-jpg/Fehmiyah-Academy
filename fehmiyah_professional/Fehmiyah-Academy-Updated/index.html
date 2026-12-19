@@ -23,7 +23,6 @@
     <a href="#daily">روزانہ معمول</a>
     <a href="#muhasaba">رات کا محاسبہ</a>
     <a href="#library">اذکار و دعائیں</a>
-    <a href="#special-days">خاص دن</a>
     <a href="#journey">ہماری ٹیم</a>
   </nav>
   <button class="install" id="installBtn" hidden>Install App</button>
@@ -95,6 +94,7 @@
   <span class="tag">روزانہ نئے</span>
  </div>
  <p class="sub">ہر دن نئے چھوٹے اعمال — شکرگزاری، حسنِ اخلاق اور خدمتِ خلق۔</p>
+ <div class="gentle-note" id="dailyEncouragement" aria-live="polite">اگر آج سب کچھ مکمل نہ ہو سکے تو پریشان نہ ہوں۔ آپ دوبارہ چھوٹے قدم سے آغاز کر سکتی ہیں۔</div>
  <div class="task-list" id="tasks"></div>
  <div class="task-foot">
   <span id="taskMessage">آج کا ایک اچھا عمل بھی قیمتی ہے۔</span>
@@ -212,19 +212,6 @@
  </div>
 </section>
 
-<section class="card special-days" id="special-days">
- <span class="eyebrow">SPECIAL ISLAMIC DAYS</span>
- <h2>خاص دنوں میں اللہ سے تعلق</h2>
- <p class="sub">رمضان، جمعہ اور دیگر بابرکت مواقع پر نیکی اور دعا کی یاد دہانی۔</p>
- <div class="special-grid">
-  <article><h3>جمعہ مبارک</h3><p>درودِ پاک کی کثرت کریں، دعا کریں اور سورۃ الکہف کی تلاوت کا اہتمام کریں۔</p></article>
-  <article><h3>رمضان المبارک</h3><p>قرآنِ کریم، دعا، صدقہ اور روزانہ کے چھوٹے نیک اعمال کے لیے وقت نکالیں۔</p></article>
-  <article><h3>ذوالحجہ کے پہلے دس دن</h3><p>تکبیر، ذکر، دعا اور نیک اعمال کی کوشش کریں۔</p></article>
-  <article><h3>محرم و عاشوراء</h3><p>اس مہینے کی حرمت کا خیال رکھیں، عبادت اور دعا کا اہتمام کریں۔</p></article>
-  <article><h3>لیلۃ القدر کی تلاش</h3><p>آخری عشرے میں عبادت، تلاوت، دعا اور استغفار کی کوشش کریں۔</p></article>
- </div>
- <p class="gentle-note">اگر آج کا کوئی معمول رہ جائے تو مایوس نہ ہوں؛ نرمی سے دوبارہ آغاز کریں۔</p>
-</section>
 
 <section class="card" id="journey">
  <span class="eyebrow">OUR ACADEMY</span>
@@ -238,9 +225,10 @@
 </section>
 
 <section class="closing">
- <p class="arabic">رَبِّ زِدْنِي عِلْمًا</p>
- <h2>اللہ تعالیٰ ہمارے علم، عمل اور اخلاص میں برکت عطا فرمائے۔</h2>
- <span>فہمیہ اکیڈمی ٹیم</span>
+ <p class="arabic">وَقَدْ أَفْلَحَ مَن زَكَّاهَا</p>
+ <h2>بے شک وہ کامیاب ہو گیا جس نے اپنے نفس کو پاک کر لیا۔</h2>
+ <span>سورۃ الشمس: 9</span>
+ <p class="academy-slogan">فہمیہ اکیڈمی — باطن کی صفائی، باعمل پہچان</p>
 </section>
 
 <div class="prototype-note">
@@ -249,7 +237,8 @@
 
 </main>
 
-<footer>فہمیہ اکیڈمی　•　رب سے جڑنے کا سفر</footer>
+<div id="celebrationToast" class="celebration-toast" role="status" aria-live="polite" hidden></div>
+<footer>فہمیہ اکیڈمی　•　باطن کی صفائی، باعمل پہچان</footer>
 <script src="app.js"></script>
 </body>
 </html>
